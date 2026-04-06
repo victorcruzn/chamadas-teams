@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chamadas no Teams</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef1f5;
+  margin: 0;
+}
+
+.header {
+  background: #6264a7;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.title {
+  font-weight: bold;
+}
+
+.content {
+  display: none;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #444;
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+.video {
+  margin-top: 10px;
+}
+
+iframe {
+  width: 100%;
+  height: 220px;
+  border-radius: 8px;
+}
+
+.video-link {
+  margin-top: 10px;
+}
+
+.video-link a {
+  color: #0078d4;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.buttons {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #6264a7;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #0078d4;
+}
+
+button.support {
+  background: #f59e0b;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>📞 Chamadas no Microsoft Teams</h2>
+</div>
+
+<div class="container">
+
+<!-- INICIAR CHAMADA -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">📞 Como iniciar uma chamada</div>
+  <div class="content">
+
+    <ul>
+      <li>Abra o Microsoft Teams</li>
+      <li>Vá até o chat ou contato</li>
+      <li>Clique no ícone de 📞 ou 🎥</li>
+    </ul>
+
+    <div class="buttons">
+      <button onclick="event.stopPropagation(); window.open('https://teams.microsoft.com')">
+        Abrir Teams
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CRIAR REUNIÃO -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">📅 Como criar uma reunião</div>
+  <div class="content">
+
+    <ul>
+      <li>Vá em "Calendário" no Teams</li>
+      <li>Clique em "Nova reunião"</li>
+      <li>Adicione participantes e horário</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- PROBLEMAS -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">🎧 Problemas de áudio ou vídeo</div>
+  <div class="content">
+
+    <ul>
+      <li>Verifique se o microfone está ativo</li>
+      <li>Confira a câmera selecionada</li>
+      <li>Teste áudio nas configurações do Teams</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- VIDEO -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">🎥 Vídeo rápido explicativo</div>
+  <div class="content">
+
+    <div class="video">
+      <iframe 
+        src="https://www.youtube.com/embed/Ya0f0tWcQe8" 
+        allowfullscreen>
+      </iframe>
+
+      <div class="video-link">
+        <a href="https://www.youtube.com/watch?v=Ya0f0tWcQe8" target="_blank">
+          ▶️ Assistir no YouTube
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="card" onclick="toggle(this)">
+  <div class="title">❗ Ainda com dúvidas?</div>
+  <div class="content">
+
+    <div class="buttons">
+      <button class="support" onclick="event.stopPropagation(); window.open('https://pmdbr.atlassian.net/servicedesk/customer/portal/35')">
+        Abrir chamado
+      </button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(el) {
+  const content = el.querySelector(".content");
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
